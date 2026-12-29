@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fdfcf9, #191918);
+  --ink: light-dark(#211e1c, #f5f2ec);
+  --body: light-dark(#403c38, #dbd6ce);
+  --muted: light-dark(#6e6861, #b2ada6);
+  --rule: light-dark(#e2ded7, #403e39);
+  --link: light-dark(#9e3724, #ff9f84);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  max-width: 850px;
+  margin: auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+  background: var(--paper);
+  color: var(--body);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+
+nav, footer, .contact, .links {
+  display: flex;
+  align-items: center;
+  font-size: .91rem;
+  font-weight: 500;
+}
+
+nav { gap: clamp(12px, 4vw, 34px); padding: 14px 0; }
+nav a, footer a, h3 a { color: inherit; }
+nav a:hover, footer a:hover, h3 a:hover, button:hover { color: var(--link); }
+
+svg {
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+button {
+  margin: 0 -10px 0 auto;
+  padding: 10px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  font-size: 18px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+[aria-pressed="true"] .moon, [aria-pressed="false"] .sun { display: none; }
+
+header, section, footer { border-top: 1px solid var(--rule); }
+
+header {
+  display: grid;
+  grid-template-columns: 1fr 186px;
+  column-gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+  padding: 46px 0;
+}
+
+img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.portrait { grid-column: 2; grid-row: 1 / 4; }
+
+h1, h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 2rem/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 3.6rem); }
+h2 { margin-bottom: 24px; }
+h3 { color: var(--ink); margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.bio { margin: 18px 0 22px; font-size: 1.055rem; }
+.bio p + p { margin-top: 12px; }
+.contact, .links { gap: 10px 22px; flex-wrap: wrap; }
+.contact a { display: inline-flex; align-items: center; gap: 6px; }
+
+section { padding: 32px 0 36px; }
+article {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 30px;
+  font-size: .945rem;
+  line-height: 1.5;
+}
+
+article img { aspect-ratio: 1.32; object-fit: cover; object-position: 50% 30%; align-self: center; }
+article h3 { font-size: 1.14rem; letter-spacing: -.018em; }
+.authors { margin-top: 9px; font-size: .9rem; }
+.note { color: var(--muted); font-size: .83rem; margin: 2px 0 10px; }
+.note span { margin: 0 4px; }
+.links { margin-top: 12px; }
+
+ul { padding: 0; margin: 0; }
+li, footer { display: flex; justify-content: space-between; gap: 16px; }
+li { font-size: .96rem; }
+li + li { margin-top: 20px; }
+li span, footer { font-size: .88rem; color: var(--muted); }
+li span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+footer { padding: 24px 0 36px; font-weight: 400; }
+
+@media (max-width: 700px) {
+  nav { justify-content: space-between; gap: 6px; font-size: .845rem; padding: 8px 0; }
+  button { margin-left: 0; }
+  header { grid-template-columns: 1fr 88px; column-gap: 12px; padding: 26px 0; }
+  h1 { font-size: clamp(2rem, 7.65vw, 2.8rem); }
+  h2 { font-size: 1.8rem; margin-bottom: 18px; }
+  .portrait { grid-row: 1; }
+  .bio, .contact { grid-column: 1 / -1; }
+  .bio { font-size: 1rem; }
+  .contact { column-gap: 18px; }
+  section { padding: 26px 0; }
+  article { grid-template-columns: 1fr; gap: 18px; }
+  article img { aspect-ratio: 2; object-position: 50% 22%; }
+  article h3 { font-size: 1.08rem; }
+}
+
+@media (max-width: 500px) {
+  li { flex-direction: column; gap: 2px; }
+  .contact a:first-child { width: 100%; }
+}
+
+@media (max-width: 370px) {
+  nav { font-size: .77rem; }
+  header { grid-template-columns: 1fr 72px; }
+  h1 { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
