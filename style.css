@@ -102,7 +102,7 @@ article {
   line-height: 1.5;
 }
 
-article img { aspect-ratio: 1.32; object-fit: cover; object-position: 50% 30%; align-self: center; }
+article img { max-width: 150px; place-self: center; }
 article h3 { font-size: 1.14rem; letter-spacing: -.018em; }
 .authors { margin-top: 9px; font-size: .9rem; }
 .note { color: var(--muted); font-size: .83rem; margin: 2px 0 10px; }
@@ -129,7 +129,7 @@ footer { padding: 24px 0 36px; font-weight: 400; }
   .contact { column-gap: 18px; }
   section { padding: 26px 0; }
   article { grid-template-columns: 1fr; gap: 18px; }
-  article img { aspect-ratio: 2; object-position: 50% 22%; }
+  article img { max-width: 124px; }
   article h3 { font-size: 1.08rem; }
 }
 
